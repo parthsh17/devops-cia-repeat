@@ -1,0 +1,101 @@
+
+name: Chai Stall CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - "**"
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Install, Validate and Test Application
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # 3. Install dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # 4. Run application tests
+      - name: Run Tests
+        run: npm test
+
+      # 5. Verify backend JavaScript syntax
+      - name: Verify Backend Syntax
+        run: |
+          node --check app.js
+          node --check database.js
+          node --check server.js
+
+      # 6. Verify frontend files
+      - name: Verify Frontend Files
+        run: |
+          test -f public/index.html
+          test -f public/style.css
+          test -f public/script.js
+
+      # 7. Verify frontend JavaScript syntax
+      - name: Verify Frontend JavaScript
+        run: node --check public/script.js
+
+      # 8. Verify Docker configuration
+      - name: Verify Docker Files
+        run: |
+          test -f Dockerfile
+          test -f docker-compose.yml
+
+  docker:
+    name: Build, Push and Scan Docker Image
+    needs: test
+
+    # Run publishing only after a push to main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Login to Docker Hub
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # 3. Build and push Docker image
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/chai-stall:v1
+            ${{ secrets.DOCKERHUB_USERNAME }}/chai-stall:latest
+
+      # 4. Scan Docker image for vulnerabilities
+      - name: Docker Scout Vulnerability Scan
+        uses: docker/scout-action@v1
+        with:
+          command: cves
+          image: ${{ secrets.DOCKERHUB_USERNAME }}/chai-stall:v1
+          summary: true
