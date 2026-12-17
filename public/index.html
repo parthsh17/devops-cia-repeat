@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai Stall | Freshly Brewed Happiness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#">
+                <span class="brand-icon">☕</span>
+                <span>chai<span class="brand-light">stall.</span></span>
+            </a>
+
+            <p class="side-label">WORKSPACE</p>
+            <nav>
+                <a class="nav-link active" href="#home">⌂ <span>Overview</span></a>
+                <a class="nav-link" href="#menu-section">▤ <span>Our Menu</span></a>
+                <a class="nav-link" href="#orders-section">◷ <span>Orders</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span>✦</span>
+                    <p>Good chai, good vibes. Every single day.</p>
+                </div>
+                <div class="profile">
+                    <div class="avatar">C</div>
+                    <div>
+                        <strong>Chai Stall</strong>
+                        <small>Store dashboard</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="home">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">YOUR DAILY DOSE OF HAPPINESS</span>
+                    <h1>Good morning, Chai Lover <span>☀️</span></h1>
+                    <p class="muted">Here's what's brewing at your stall today.</p>
+                </div>
+                <div class="status-pill">
+                    <span class="status-dot"></span> Store is open
+                </div>
+            </header>
+
+            <section class="hero">
+                <div class="hero-copy">
+                    <span class="hero-tag">FRESHLY BREWED · ALWAYS</span>
+                    <h2>Life happens.<br><em>Chai helps.</em></h2>
+                    <p>Take a little break, sip something lovely, and make your day better.</p>
+                    <a class="hero-button" href="#menu-section">Explore our menu <span>→</span></a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="sun"></div>
+                    <div class="hero-cup">☕</div>
+                    <span class="floating-star star-one">✳</span>
+                    <span class="floating-star star-two">✦</span>
+                    <span class="floating-leaf">❧</span>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon peach">☕</div>
+                    <p>Total menu items</p>
+                    <strong id="menu-count">—</strong>
+                    <small>On the menu</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon green">▤</div>
+                    <p>Total orders</p>
+                    <strong id="order-count">—</strong>
+                    <small>Orders received</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon yellow">♡</div>
+                    <p>Database status</p>
+                    <strong class="health-value" id="db-status">Checking</strong>
+                    <small>SQLite connection</small>
+                </article>
+            </section>
+
+            <section class="section" id="menu-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MADE WITH LOVE</span>
+                        <h2>Our favourites</h2>
+                        <p class="muted">A little something for every mood.</p>
+                    </div>
+                    <button class="outline-button" id="show-add-form">+ Add item</button>
+                </div>
+
+                <div class="add-panel hidden" id="add-panel">
+                    <h3>Add to your menu</h3>
+                    <form id="add-menu-form">
+                        <input id="item-name" type="text" placeholder="Item name" required>
+                        <input id="item-price" type="number" min="0" step="0.01" placeholder="Price (₹)" required>
+                        <button class="primary-button" type="submit">Add item</button>
+                    </form>
+                </div>
+
+                <div class="menu-grid" id="menu-list">
+                    <p class="muted">Loading menu...</p>
+                </div>
+            </section>
+
+            <section class="section orders-section" id="orders-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">FRESH OFF THE COUNTER</span>
+                        <h2>Recent orders</h2>
+                        <p class="muted">A look at what's been ordered.</p>
+                    </div>
+                    <button class="outline-button" id="refresh-orders">↻ Refresh</button>
+                </div>
+
+                <div class="orders-card">
+                    <div class="orders-header">
+                        <span>ORDER</span>
+                        <span>ITEM</span>
+                        <span>PLACED AT</span>
+                    </div>
+                    <div id="orders-list">
+                        <p class="empty-state">Loading orders...</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <span>☕ Made with love at Chai Stall.</span>
+                <span>Freshly brewed happiness, always.</span>
+            </footer>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

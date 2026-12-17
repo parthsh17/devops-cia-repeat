@@ -1,0 +1,23 @@
+
+services:
+  app:
+    build: .
+    image: chai-stall:local
+    container_name: chai-stall-app
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      DB_PATH: /data/chai_stall.db
+    volumes:
+      - chai-data:/data
+    networks:
+      - chai-network
+    restart: unless-stopped
+
+networks:
+  chai-network:
+    driver: bridge
+
+volumes:
+  chai-data:
