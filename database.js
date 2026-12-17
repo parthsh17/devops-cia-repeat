@@ -37,6 +37,7 @@ function createDatabase(dbPath) {
         insert.run("Masala Chai", 20);
         insert.run("Ginger Chai", 25);
         insert.run("Elaichi Chai", 30);
+        insert.run("Chocolate Chai", 40);
     }
 
     return db;
